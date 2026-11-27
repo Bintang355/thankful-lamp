@@ -13,6 +13,10 @@ Thank you for reading when no one is watching — for the attention that leaves 
 
 
 def main():
+    if not TEXT.strip():
+        raise ValueError("entry text must not be blank")
+    if not 1 <= len(TEXT) <= 1000:
+        raise ValueError(f"entry text must be 1-1000 characters, got {len(TEXT)}")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
